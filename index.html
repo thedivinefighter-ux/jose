@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutina José - Mesociclo 1 (Adaptación y Reeducación)</title>
+    <!-- Cargando Tailwind CSS y fuente Inter -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;950&display=swap" rel="stylesheet">
+    <!-- MathJax para procesar fórmulas matemáticas y formatos tipo LaTeX de forma nativa -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+        .text-gold { color: #facc15; }
+        .bg-gold { background-color: #facc15; }
+        .border-gold { border-color: #facc15; }
+        .card-bg { background-color: #0b0b0b; border: 1px solid #1c1c1c; }
+        .tab-active { border-color: #facc15; color: #facc15; background-color: rgba(250, 204, 21, 0.04); }
+        .tab-inactive { border-color: transparent; color: #555; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: #555; font-size: 0.65rem; text-transform: uppercase; padding: 12px 8px; border-bottom: 1px solid #222; tracking-wider: 0.05em; }
+        td { padding: 14px 8px; border-bottom: 1px solid #141414; font-size: 0.85rem; }
+        .exercise-name { font-weight: 700; color: #f4f4f5; }
+        .tag-superset { font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; background-color: #2e1a05; color: #f97316; border: 1px solid rgba(249, 115, 22, 0.2); }
+        .tag-kine { font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; background-color: #062f1c; color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .tag-fuerza { font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; background-color: #1c1917; color: #e7e5e4; border: 1px solid rgba(231, 229, 228, 0.15); }
+        .checkbox-custom:checked + label { text-decoration: line-through; color: #444; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #050505; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }
+    </style>
+</head>
+<body class="p-3 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Encabezado -->
+        <header class="mb-6 border-b border-zinc-900 pb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <p class="text-gold font-bold text-xs tracking-widest mb-1 uppercase">MESOCICLO 1 — ADAPTACIÓN & REEDUCACIÓN</p>
+                <h1 class="text-3xl md:text-5xl font-black italic tracking-tighter mb-2">PROGRAMA <br class="hidden md:block"> DE <span class="text-gold">ENTRENAMIENTO</span></h1>
+                <p class="text-zinc-400 text-xs">ALUMNO: JOSÉ • 1 SESIÓN SEMANAL • CONTROL MOTOR & REHABILITACIÓN (VASTO INTERMEDIO / HÁLUX)</p>
+            </div>
+            
+            <!-- Resumen de Tiempos de Sesión (Estricto 50 min) -->
+            <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl flex flex-col gap-2 w-full md:w-64">
+                <span class="text-gold font-bold text-xs uppercase tracking-wider block border-b border-zinc-900 pb-1">⏱️ Cronograma de la Sesión</span>
+                <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-zinc-400">
+                    <span>Calentamiento:</span><span class="text-right text-white font-semibold">6 min</span>
+                    <span>Superserie A (Fuerza):</span><span class="text-right text-white font-semibold">15 min</span>
+                    <span>Superserie B (Tracción):</span><span class="text-right text-white font-semibold">15 min</span>
+                    <span>Superserie C (Aislamiento):</span><span class="text-right text-white font-semibold">9 min</span>
+                    <span>Enfriamiento / Descarga:</span><span class="text-right text-white font-semibold">5 min</span>
+                </div>
+                <div class="border-t border-zinc-900 pt-1 flex justify-between text-xs font-bold text-gold">
+                    <span>TIEMPO DE TRABAJO:</span>
+                    <span>50 min</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Selector de Semanas -->
+        <div class="mb-6">
+            <span class="text-xs text-zinc-500 block mb-2 uppercase font-bold tracking-widest">Evolución de Carga por Semana:</span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                <button onclick="changeWeek(1)" id="btn-week-1" class="tab-active py-3 px-3 border-b-2 text-xs font-bold rounded-t-lg transition-all text-center flex flex-col gap-1 items-center">
+                    <span class="text-[9px] text-zinc-500 uppercase">Semana 1</span>
+                    <span>🟩 Trabajo Inicial (RPE 5.0)</span>
+                </button>
+                <button onclick="changeWeek(2)" id="btn-week-2" class="tab-inactive py-3 px-3 border-b-2 text-xs font-bold rounded-t-lg transition-all text-center flex flex-col gap-1 items-center">
+                    <span class="text-[9px] text-zinc-500 uppercase">Semana 2</span>
+                    <span>🟨 Carga Ligera (RPE 5.5-6.0)</span>
+                </button>
+                <button onclick="changeWeek(3)" id="btn-week-3" class="tab-inactive py-3 px-3 border-b-2 text-xs font-bold rounded-t-lg transition-all text-center flex flex-col gap-1 items-center">
+                    <span class="text-[9px] text-zinc-500 uppercase">Semana 3</span>
+                    <span>🟧 Pausa Isométrica (RPE 6.0)</span>
+                </button>
+                <button onclick="changeWeek(4)" id="btn-week-4" class="tab-inactive py-3 px-3 border-b-2 text-xs font-bold rounded-t-lg transition-all text-center flex flex-col gap-1 items-center">
+                    <span class="text-[9px] text-zinc-500 uppercase">Semana 4</span>
+                    <span>🟥 Esfuerzo Base (RPE 6.5)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Estrategia de la Semana Activa -->
+        <div class="card-bg p-4 mb-6 rounded-xl border-l-4 border-gold transition-all" id="week-strategy-box">
+            <h2 class="text-gold font-bold text-xs tracking-wider uppercase mb-1" id="week-strategy-title">Semana 1: Adaptación Anatómica</h2>
+            <p class="text-zinc-400 text-[11px] mb-3" id="week-strategy-desc">Establecer base de volumen. Movimientos mecánicos controlados y RIR amplio para evitar fatiga articular o inflamación.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs border-t border-zinc-900 pt-3 mt-1">
+                <div>
+                    <span class="text-zinc-500 font-bold block text-[10px] uppercase">Series de Trabajo</span> 
+                    <span id="week-volumen-info" class="text-white font-semibold">1 Serie</span>
+                </div>
+                <div>
+                    <span class="text-zinc-500 font-bold block text-[10px] uppercase">Reps / RPE</span> 
+                    <span id="week-intensity" class="text-white font-semibold">15 reps @ RPE 5.0</span>
+                </div>
+                <div>
+                    <span class="text-zinc-500 font-bold block text-[10px] uppercase">Tempo de Ejecución</span> 
+                    <span id="week-tempo-info" class="text-gold font-semibold">\(3/0/2/0\) (Controlado)</span>
+                </div>
+                <div>
+                    <span class="text-zinc-500 font-bold block text-[10px] uppercase">Descansos</span> 
+                    <span id="week-descanso-info" class="text-white font-semibold">90" Transición / Ronda</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calentamiento -->
+        <section class="mb-6">
+            <h2 class="flex items-center text-xs font-bold uppercase tracking-widest mb-3 text-zinc-400">
+                <span class="bg-blue-500 w-2.5 h-2.5 rounded-full mr-2"></span> Fase 1: Calentamiento & Activación Propioceptiva (6 Minutos)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="warmup-container">
+                <!-- Se inyecta por JS -->
+            </div>
+        </section>
+
+        <!-- Bloque Principal -->
+        <section class="mb-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                <h2 class="flex items-center text-xs font-bold uppercase tracking-widest text-zinc-400">
+                    <span class="bg-gold w-2.5 h-2.5 rounded-full mr-2"></span> Fase 2: Bloques de Fuerza & Reeducación Biomecánica
+                </h2>
+                <div class="bg-zinc-950 border border-zinc-850 px-3 py-1.5 rounded text-[10px] font-bold text-gold">
+                    SESIÓN SEMANAL ÚNICA
+                </div>
+            </div>
+
+            <div class="border-l-2 border-gold pl-3 mb-4">
+                <h3 class="text-sm font-black tracking-tight uppercase" id="day-title">CUERPO COMPLETO: ADAPTACIÓN</h3>
+                <p class="text-[10px] text-zinc-400" id="day-subtitle">Enfoque: Estabilización plantar, activación refleja del cuádriceps derecho y fuerza estructural sin impacto.</p>
+            </div>
+
+            <!-- Tabla de Ejercicios -->
+            <div class="card-bg rounded-xl overflow-hidden mb-6">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="min-w-[700px] w-full">
+                        <thead>
+                            <tr class="bg-zinc-950/40">
+                                <th class="w-16 text-center">Orden</th>
+                                <th class="w-1/3">Ejercicio</th>
+                                <th class="w-24 text-center">Series x Reps</th>
+                                <th class="w-28 text-center">Intensidad / RPE</th>
+                                <th class="w-32 text-center">Bloque Temporal</th>
+                                <th>Notas Técnicas Específicas de la Semana</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exercises-body">
+                            <!-- Los ejercicios se inyectarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finisher y Enfriamiento -->
+        <section class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Descarga de Psoas -->
+            <div class="card-bg p-4 rounded-xl border-l-4 border-green-500">
+                <h3 class="flex items-center text-xs font-bold uppercase text-green-400 tracking-wider mb-2">
+                    🌿 Fase 3: Estiramiento del Psoas / Cadera en Caballero
+                </h3>
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="text-sm font-black">Estiramiento Caballero Unilateral</h4>
+                        <p class="text-[11px] text-zinc-400">Arrodillado sobre colchoneta blanda (rodilla izquierda apoyada, pie derecho plano adelante). Torso erguido, empujar cadera izquierda adelante para liberar psoas e indirectamente el recto femoral.</p>
+                    </div>
+                    <div class="bg-zinc-950 border border-zinc-900 text-center px-3 py-2 rounded-lg text-xs min-w-[110px]">
+                        <span class="text-green-400 font-bold block text-[10px] uppercase">Tiempo</span>
+                        <span class="font-black text-xs text-white">2.5 Minutos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liberación Planta -->
+            <div class="card-bg p-4 rounded-xl border-l-4 border-emerald-500">
+                <h3 class="flex items-center text-xs font-bold uppercase text-emerald-400 tracking-wider mb-2">
+                    🎾 Fase 4: Liberación de Fascia Plantar con Pelota
+                </h3>
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="text-sm font-black">Masaje Miofascial Plantar</h4>
+                        <p class="text-[11px] text-zinc-400">Sentado, rodar una pelota de tenis bajo la planta del pie derecho (operado) aplicando presión leve-moderada. Libera la tensión plantar y estimula los receptores mecánicos tras la marcha.</p>
+                    </div>
+                    <div class="bg-zinc-950 border border-zinc-900 text-center px-3 py-2 rounded-lg text-xs min-w-[110px]">
+                        <span class="text-emerald-400 font-bold block text-[10px] uppercase">Tiempo</span>
+                        <span class="font-black text-xs text-white">2.5 Minutos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Directrices Clínicas y de Seguridad -->
+        <section class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-zinc-950 border border-zinc-900 p-3 rounded-xl text-xs">
+                <h4 class="text-red-500 font-bold mb-1">👣 Cuidado del Hálux Derecho</h4>
+                <p class="text-zinc-500 text-[10px]">En la Prensa 45° apoya todo el pie por completo. La fuerza debe nacer del talón y el mediopié. No permitas que el despegue o el esfuerzo recaiga en la punta ni el dedo gordo.</p>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-900 p-3 rounded-xl text-xs">
+                <h4 class="text-red-500 font-bold mb-1">🩹 Interfaz Miofascial Cuádriceps</h4>
+                <p class="text-zinc-500 text-[10px]">Quedan estrictamente prohibidas las extensiones balísticas rápidas y estiramientos clásicos de pie (tirando del talón al glúteo). Las adherencias entre el vasto intermedio y recto femoral se cuidan con tempos lentos.</p>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-900 p-3 rounded-xl text-xs">
+                <h4 class="text-gold font-bold mb-1">⏱️ Gestión Rigurosa del Tiempo</h4>
+                <p class="text-zinc-500 text-[10px]">Al entrenar solo un día, la estructura de superseries es obligatoria para optimizar los 50 minutos. Respeta estrictamente los tiempos de transición indicados por la semana activa.</p>
+            </div>
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="text-[10px] text-zinc-500 border-t border-zinc-900 pt-4 pb-8 flex flex-col sm:flex-row justify-between items-start gap-4">
+            <p><span class="text-gold font-bold">RECOMENDACIÓN CLÍNICA:</span> José, entrena con calzado amplio de puntera ancha. Si notas inflamación o molestia post-entrenamiento en el hálux, aplica frío localizado de 10 a 15 minutos en la zona operada.</p>
+            <p class="text-zinc-400 font-semibold italic text-right">Planificado por el Profe Hernán - Preparador Físico de Alto Rendimiento</p>
+        </footer>
+    </div>
+
+    <script>
+        // Estado global activo
+        let activeWeek = 1;
+
+        // Base de datos de la sesión para José por Semana (1-4)
+        const weeklyData = {
+            1: {
+                strategy: {
+                    title: "Semana 1: Adaptación Anatómica y Reeducación Propioceptiva",
+                    desc: "Establecer la base de volumen bajo RIR amplio. Primer contacto con empujes y tracciones, controlando el plano de apoyo y la activación refleja.",
+                    volumen: "1 Serie de Trabajo",
+                    intensity: "15 reps @ RPE 5.0 (Muy ligero)",
+                    tempo: "\\(3/0/2/0\\) (Controlado)",
+                    descanso: "90\" Transición / 90\" Ronda"
+                },
+                warmup: [
+                    { name: "Bicicleta Fija (Bajo Impacto)", desc: "Pedaleo suave, resistencia mínima de 0 a 3 minutos para lubricar la rodilla derecha sin presionar el hálux.", time: "3 Min" },
+                    { name: "Short Foot & Isometrías", desc: "Descalzo, contraer la planta para elevar arco plantar (10 reps x 5\"). Isometrías de cuádriceps derecho apretando toalla bajo rodilla (3 reps x 10\").", time: "3 Min" }
+                ],
+                exercises: [
+                    { order: "A1", name: "Prensa de Piernas a 45° Inclinada", sets: "1 x 15", rpe: "RPE 5.0", timing: "Bloque A: 15 min", notes: "Familiarización con el empuje. Usar la prensa sin discos (solo peso de plataforma). Empuje con talón y mediopié, evitando presionar con el dedo gordo (hálux).", tag: "Fuerza Base", isSuperset: true },
+                    { order: "A2", name: "Press de Banca Plano con Mancuernas", sets: "1 x 15", rpe: "RPE 5.0", timing: "Bloque A: 15 min", notes: "Plataforma escapular estable en banco. Mancuernas de peso ligero para control coordinado de empuje.", tag: "Fuerza Base", isSuperset: false },
+                    { order: "B1", name: "Jalón en Dorsalera (Polea Alta)", sets: "1 x 15", rpe: "RPE 5.0", timing: "Bloque B: 15 min", notes: "Enfoque en la retracción escapular (juntar hombros atrás y abajo). Evitar balancear el torso.", tag: "Tracción / Balance", isSuperset: true },
+                    { order: "B2", name: "Camilla de Isquios Tumbado", sets: "1 x 15", rpe: "RPE 5.0", timing: "Bloque B: 15 min", notes: "Alinear eje de rodilla derecha con polea de máquina. Al ser acostado, el hálux queda totalmente libre de peso.", tag: "Tracción / Balance", isSuperset: false },
+                    { order: "C1", name: "Sillón de Cuádriceps Unilateral (Leg Extension)", sets: "1 x 15", rpe: "RPE 5.0", timing: "Bloque C: 9 min", notes: "Pierna sana (izquierda) carga moderada. Derecha con carga mínima (o sin peso). Bombeo de sangre a la cicatriz sin dolor.", tag: "Aislamiento Kine", isSuperset: true },
+                    { order: "C2", name: "Dead Bug con Corebag", sets: "1 x 12", rpe: "Core Estable", timing: "Bloque C: 9 min", notes: "Tumbado boca arriba con Corebag de 4 kg sobre el vientre para ayudar a estabilizar la pelvis y activar el transverso.", tag: "Core", isSuperset: false }
+                ]
+            },
+            2: {
+                strategy: {
+                    title: "Semana 2: Progresión de Volumen Ligero",
+                    desc: "Duplicamos el volumen de series manteniendo una carga sumamente prudente. Monitoreamos de cerca la tolerancia a la flexión de rodilla en prensa.",
+                    volumen: "2 Series de Trabajo",
+                    intensity: "12-15 reps @ RPE 5.5 - 6.0 (Ligero)",
+                    tempo: "\\(3/0/2/0\\) (Excéntrico Lento)",
+                    descanso: "60\" Transición / 90\" Ronda"
+                },
+                warmup: [
+                    { name: "Bicicleta Fija (Bajo Impacto)", desc: "Pedaleo suave, resistencia mínima de 0 a 3 minutos para elevar temperatura interna y lubricar rodilla.", time: "3 Min" },
+                    { name: "Short Foot & Isometrías", desc: "Reeducación plantar descalzo (10 reps x 5\") + Isometría suave en cuádriceps derecho (3 reps x 10\") buscando control motor.", time: "3 Min" }
+                ],
+                exercises: [
+                    { order: "A1", name: "Prensa de Piernas a 45° Inclinada", sets: "2 x 12-15", rpe: "RPE 5.5", timing: "Bloque A: 15 min", notes: "Si hay molestia en la cara anterior de la rodilla derecha al bajar, restringir la profundidad a un recorrido parcial de \\(70^\\circ\\).", tag: "Fuerza Base", isSuperset: true },
+                    { order: "A2", name: "Press de Banca Plano con Mancuernas", sets: "2 x 12-15", rpe: "RPE 5.5", timing: "Bloque A: 15 min", notes: "Incremento ligero de la carga. Mantener la alineación de codos a \\(45^\\circ\\) respecto al torso.", tag: "Fuerza Base", isSuperset: false },
+                    { order: "B1", name: "Jalón en Dorsalera (Polea Alta)", sets: "2 x 12-15", rpe: "RPE 5.5", timing: "Bloque B: 15 min", notes: "Tempo de 3 segundos en la fase excéntrica (subida controlada de la barra) para proteger los tendones.", tag: "Tracción / Balance", isSuperset: true },
+                    { order: "B2", name: "Camilla de Isquios Tumbado", sets: "2 x 12-15", rpe: "RPE 5.5", timing: "Bloque B: 15 min", notes: "Tempo de 3 segundos en fase de bajada lenta del peso (excéntrico lento) para estimular la síntesis de colágeno.", tag: "Tracción / Balance", isSuperset: false },
+                    { order: "C1", name: "Sillón de Cuádriceps Unilateral (Leg Extension)", sets: "2 x 12-15", rpe: "RPE 5.5", timing: "Bloque C: 9 min", notes: "La pierna lesionada incrementa solo un nivel en placas (aprox. 2.5 a 5 kg). Descenso de 3\" obligatorio para la cicatriz.", tag: "Aislamiento Kine", isSuperset: true },
+                    { order: "C2", name: "Dead Bug con Corebag", sets: "2 x 12", rpe: "Core Estable", timing: "Bloque C: 9 min", notes: "Corebag sobre vientre. Extensión lenta de piernas controlando que la lumbar no se despegue de la colchoneta.", tag: "Core", isSuperset: false }
+                ]
+            },
+            3: {
+                strategy: {
+                    title: "Semana 3: Introducción de Pausas Isométricas",
+                    desc: "Implementamos detenciones isométricas breves en los rangos de máxima contracción o puntos de transición para potenciar la fuerza refleja y la estabilidad.",
+                    volumen: "2 Series de Trabajo",
+                    intensity: "12 reps @ RPE 6.0 (Moderado)",
+                    tempo: "\\(3/1/2/1\\) (Pausa Isométrica)",
+                    descanso: "60\" Transición / 90\" Ronda"
+                },
+                warmup: [
+                    { name: "Bicicleta Fija (Bajo Impacto)", desc: "Pedaleo suave, resistencia mínima de 0 a 3 minutos para lubricar rodilla y regular el arco del pie.", time: "3 Min" },
+                    { name: "Short Foot & Isometrías", desc: "Pie corto descalzo apretando suelo (10 reps x 5\") + Contracción isométrica en rodilla (3 reps x 10\") sintiendo el vasto intermedio.", time: "3 Min" }
+                ],
+                exercises: [
+                    { order: "A1", name: "Prensa de Piernas a 45° Inclinada", sets: "2 x 12", rpe: "RPE 6.0", timing: "Bloque A: 15 min", notes: "Pausa isométrica de 1 segundo en el punto medio del empuje para ganar estabilidad y control del vasto intermedio.", tag: "Fuerza Base", isSuperset: true },
+                    { order: "A2", name: "Press de Banca Plano con Mancuernas", sets: "2 x 12", rpe: "RPE 6.0", timing: "Bloque A: 15 min", notes: "Pausa de 1 segundo en la parte baja del press (cerca del pecho) antes de empujar.", tag: "Fuerza Base", isSuperset: false },
+                    { order: "B1", name: "Jalón en Dorsalera (Polea Alta)", sets: "2 x 12", rpe: "RPE 6.0", timing: "Bloque B: 15 min", notes: "Pausa de 1 segundo con la barra pegada al pecho, sintiendo el trabajo de la espalda media.", tag: "Tracción / Balance", isSuperset: true },
+                    { order: "B2", name: "Camilla de Isquios Tumbado", sets: "2 x 12", rpe: "RPE 6.0", timing: "Bloque B: 15 min", notes: "Pausa isométrica de 1 segundo en máxima flexión (talones cerca del glúteo) para fortalecer tendón distal.", tag: "Tracción / Balance", isSuperset: false },
+                    { order: "C1", name: "Sillón de Cuádriceps Unilateral (Leg Extension)", sets: "2 x 12", rpe: "RPE 6.0", timing: "Bloque C: 9 min", notes: "Sana (Izq): pausa isométrica de 2\" arriba. Lesionada (Der): detener extensión a \\(80^\\circ\\) (evitar cizallamiento en adherencia).", tag: "Aislamiento Kine", isSuperset: true },
+                    { order: "C2", name: "Dead Bug con Corebag", sets: "2 x 12", rpe: "Core Estable", timing: "Bloque C: 9 min", notes: "Pausa de 1 segundo en el punto de máxima extensión de pierna de forma coordinada.", tag: "Core", isSuperset: false }
+                ]
+            },
+            4: {
+                strategy: {
+                    title: "Semana 4: Consolidación de Volumen y Tiempo Estricto",
+                    desc: "Consolidación de la tolerancia con 3 series en los bloques multiarticulares. El ritmo es ágil: las transiciones deben cronometrarse para respetar los 50 minutos de sesión.",
+                    volumen: "3 Series de Trabajo (C: 2 series)",
+                    intensity: "12 reps @ RPE 6.5 (Esfuerzo moderado)",
+                    tempo: "\\(3/0/2/0\\) (Ritmo Base)",
+                    descanso: "60\" Transición / 90\" Ronda"
+                },
+                warmup: [
+                    { name: "Bicicleta Fija (Bajo Impacto)", desc: "Pedaleo suave, resistencia mínima de 0 a 3 minutos para elevar temperatura corporal.", time: "3 Min" },
+                    { name: "Short Foot & Isometrías", desc: "Pie corto descalzo para arco plantar (10 reps x 5\") + Isometría suave en cuádriceps derecho (3 reps x 10\").", time: "3 Min" }
+                ],
+                exercises: [
+                    { order: "A1", name: "Prensa de Piernas a 45° Inclinada", sets: "3 x 12", rpe: "RPE 6.5", timing: "Bloque A: 15 min", notes: "Consolidar volumen. La ronda completa (A1 + descanso + A2 + descanso) debe durar exactamente 4 minutos.", tag: "Fuerza Base", isSuperset: true },
+                    { order: "A2", name: "Press de Banca Plano con Mancuernas", sets: "3 x 12", rpe: "RPE 6.5", timing: "Bloque A: 15 min", notes: "Empuje firme y uniforme. Monitorear que la fatiga no altere la plataforma escapular.", tag: "Fuerza Base", isSuperset: false },
+                    { order: "B1", name: "Jalón en Dorsalera (Polea Alta)", sets: "3 x 12", rpe: "RPE 6.5", timing: "Bloque B: 15 min", notes: "Transición estricta de 60 segundos entre ejercicios para no exceder los 15 minutos del bloque.", tag: "Tracción / Balance", isSuperset: true },
+                    { order: "B2", name: "Camilla de Isquios Tumbado", sets: "3 x 12", rpe: "RPE 6.5", timing: "Bloque B: 15 min", notes: "Mantener la cadera totalmente neutra sin elevar el coxis al contraer los isquiotibiales.", tag: "Tracción / Balance", isSuperset: false },
+                    { order: "C1", name: "Sillón de Cuádriceps Unilateral (Leg Extension)", sets: "2 x 12-15", rpe: "RPE 6.5", timing: "Bloque C: 9 min", notes: "Verificar asimetría de fuerza entre ambas rodillas. Registrar en bitácora si nota que la derecha cansa antes.", tag: "Aislamiento Kine", isSuperset: true },
+                    { order: "C2", name: "Dead Bug con Corebag", sets: "2 x 12-15", rpe: "Core Estable", timing: "Bloque C: 9 min", notes: "Estabilización pélvica sólida en el bloque final de acondicionamiento central.", tag: "Core", isSuperset: false }
+                ]
+            }
+        };
+
+        // Renderizar dinámicamente la información
+        function renderRoutine() {
+            const currentWeekData = weeklyData[activeWeek];
+
+            // 1. Actualizar panel de estrategia superior
+            document.getElementById('week-strategy-title').innerText = currentWeekData.strategy.title;
+            document.getElementById('week-strategy-desc').innerText = currentWeekData.strategy.desc;
+            document.getElementById('week-volumen-info').innerText = currentWeekData.strategy.volumen;
+            document.getElementById('week-intensity').innerText = currentWeekData.strategy.intensity;
+            document.getElementById('week-tempo-info').innerText = currentWeekData.strategy.tempo;
+            document.getElementById('week-descanso-info').innerText = currentWeekData.strategy.descanso;
+
+            // 2. Actualizar calentamiento específico
+            const warmupContainer = document.getElementById('warmup-container');
+            warmupContainer.innerHTML = '';
+            currentWeekData.warmup.forEach((item, index) => {
+                warmupContainer.innerHTML += `
+                    <div class="card-bg p-3 rounded-lg border-l-2 border-blue-500">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-gold">0${index + 1} ${item.name}</span>
+                            <span class="bg-blue-950/40 border border-blue-800 text-[9px] px-2 py-0.5 rounded text-blue-300">${item.time}</span>
+                        </div>
+                        <p class="text-[10px] text-zinc-400">${item.desc}</p>
+                    </div>
+                `;
+            });
+
+            // 3. Actualizar tabla de ejercicios
+            const exercisesBody = document.getElementById('exercises-body');
+            exercisesBody.innerHTML = '';
+            currentWeekData.exercises.forEach((ex) => {
+                const isKine = ex.tag === "Aislamiento Kine" || ex.tag === "Core";
+                const labelClass = isKine ? "tag-kine" : "tag-fuerza";
+
+                exercisesBody.innerHTML += `
+                    <tr class="hover:bg-zinc-950/40 transition-colors">
+                        <td class="font-bold text-gold text-center align-middle">${ex.order}</td>
+                        <td class="align-middle">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" id="check-${ex.order}" class="checkbox-custom accent-yellow-400 rounded h-4 w-4 bg-zinc-900 border-zinc-700 cursor-pointer">
+                                <label for="check-${ex.order}" class="exercise-name block text-xs md:text-sm cursor-pointer select-none">${ex.name}</label>
+                            </div>
+                        </td>
+                        <td class="text-center align-middle font-semibold text-xs text-zinc-300">
+                            ${ex.sets}
+                        </td>
+                        <td class="text-center align-middle">
+                            <span class="${labelClass}">${ex.rpe}</span>
+                        </td>
+                        <td class="text-center align-middle">
+                            <span class="text-zinc-500 font-bold text-xs">${ex.timing}</span>
+                        </td>
+                        <td class="align-middle text-xs text-zinc-400">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                                <span>${ex.notes}</span>
+                                <div class="flex gap-1">
+                                    <span class="tag-superset">${ex.tag}</span>
+                                    ${ex.isSuperset ? '<span class="text-[8px] text-yellow-500 font-black block uppercase tracking-wider">SUPERSET - Sin Descanso</span>' : ''}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Reprocesar fórmulas LaTeX de MathJax para que se muestren correctamente
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Manejador del cambio de semanas
+        function changeWeek(weekNum) {
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`btn-week-${i}`);
+                btn.className = "tab-inactive py-3 px-3 border-b-2 text-xs font-bold rounded-t-lg transition-all text-center flex flex-col gap-1 items-center";
+            }
+            const activeBtn = document.getElementById(`btn-week-${weekNum}`);
+            activeBtn.className = "tab-active py-3 px-3 border-b-2 text-xs font-bold rounded-t-lg transition-all text-center flex flex-col gap-1 items-center";
+
+            activeWeek = weekNum;
+            renderRoutine();
+        }
+
+        // Carga inicial
+        window.onload = function() {
+            renderRoutine();
+        };
+    </script>
+</body>
+</html>
